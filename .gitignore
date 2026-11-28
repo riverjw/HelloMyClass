@@ -1,0 +1,17 @@
+*.iml
+.gradle
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Kotlin 2.x 컴파일 캐시
+.kotlin/
+
+# 릴리스 서명 키 — 절대 올리지 않는다
+*.jks
+*.keystore
