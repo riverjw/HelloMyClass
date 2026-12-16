@@ -12,6 +12,20 @@ local.properties
 # Kotlin 2.x 컴파일 캐시
 .kotlin/
 
-# 릴리스 서명 키 — 절대 올리지 않는다
+# 릴리스 서명 키
 *.jks
 *.keystore
+
+# 서명·배포 비밀
+play*.json
+service-account*.json
+
+# fastlane·bundler 산출물
+fastlane/report.xml
+fastlane/test_output/
+fastlane/README.md
+vendor/bundle/
+.bundle/
+
+# Obsidian 개인 화면 상태 (설정 파일은 공유)
+.obsidian/workspace*.json
