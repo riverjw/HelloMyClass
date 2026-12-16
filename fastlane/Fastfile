@@ -1,0 +1,32 @@
+default_platform(:android)
+
+platform :android do
+  desc "PR마다: 단위 테스트, 린트, 디버그 빌드, 계층 경계 검사"
+  lane :check do
+    gradle(tasks: [":app:testDebugUnitTest", ":app:lintDebug", ":app:assembleDebug"])
+    sh("cd .. && bash scripts/check_boundaries.sh")
+  end
+
+  desc "기기 테스트 — 에뮬레이터나 기기가 연결돼 있어야 한다"
+  lane :device_test do
+    gradle(task: ":app:connectedDebugAndroidTest")
+  end
+
+  desc "서명된 릴리스 AAB — 서명 정보는 환경 변수로 받는다"
+  lane :bundle do
+    gradle(task: ":app:bundleRelease")
+  end
+
+  desc "Play 내부 테스트 트랙에 올린다"
+  lane :internal do
+    bundle
+    upload_to_play_store(
+      track: "internal",
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+    )
+  end
+end
