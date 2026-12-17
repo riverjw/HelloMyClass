@@ -1,0 +1,3 @@
+# Play 키는 CI가 비밀값에서 풀어 경로를 넘겨준다. 로컬 검사 레인에는 필요 없다
+json_key_file(ENV["PLAY_JSON_KEY_PATH"])
+package_name("com.kjw.hellomyclass")
