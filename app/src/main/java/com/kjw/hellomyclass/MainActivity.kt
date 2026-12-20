@@ -1,6 +1,7 @@
 package com.kjw.hellomyclass
 
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,6 +17,8 @@ import com.kjw.hellomyclass.ui.theme.HelloMyClassTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 학생 사진 보호: 스크린샷·화면 녹화·최근 앱 미리보기 차단
+        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
         setContent {
             HelloMyClassTheme {
