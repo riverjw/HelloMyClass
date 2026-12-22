@@ -1,3 +1,6 @@
 <resources>
-    <string name="app_name">HelloMyClass</string>
+    <string name="app_name">안녕 우리반</string>
+    <string name="welcome_label">처음 오셨네요</string>
+    <string name="welcome_privacy">로그인 없이 이 기기에만 저장돼요.</string>
+    <string name="welcome_start">시작하기</string>
 </resources>
