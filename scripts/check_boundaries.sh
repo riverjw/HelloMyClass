@@ -22,7 +22,7 @@ for dir in feature/*/; do
   [ -d "$dir" ] || continue
   name=$(basename "$dir")
   report "$(grep -rn '^import com\.kjw\.hellomyclass\.feature\.' "$dir" | grep -v "feature\.$name\.")" \
-    "feature/$name이 다른 feature를 import함"
+    "feature/${name}이 다른 feature를 import함"
 done
 
 [ "$fail" -eq 0 ] && echo "✔ 계층 경계 위반 없음"
